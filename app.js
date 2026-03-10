@@ -140,31 +140,46 @@ class PortfolioGenerator {
             const prompt = this.generatePrompt();
             const dims = this.getDimensions();
 
-            // Use Pollinations.ai free API - simplified prompt
+            // Use Pollinations.ai free API
             const encodedPrompt = encodeURIComponent(prompt);
             
-            // Build the URL with parameters
+            // Build the URL with parameters - use smaller size for faster loading
             const seed = Math.floor(Math.random() * 1000000);
-            const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${dims.width}&height=${dims.height}&nologo=true&seed=${seed}`;
+            const width = Math.min(dims.width, 1024);
+            const height = Math.min(dims.height, 1024);
+            const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=${width}&height=${height}&nologo=true&seed=${seed}&enhance=false`;
 
-            console.log('Generating image...');
+            console.log('Image URL:', imageUrl);
 
-            // Create a new image element to preload
-            const img = new Image();
-            img.crossOrigin = 'anonymous';
-            
+            // Set the image source directly and wait for load
+            this.generatedImageUrl = imageUrl;
+            generatedImage.src = imageUrl;
+
+            // Wait for image to load
             await new Promise((resolve, reject) => {
-                img.onload = () => resolve();
-                img.onerror = () => reject(new Error('图片加载失败，可能是网络问题'));
-                img.src = imageUrl;
+                const onLoad = () => {
+                    generatedImage.removeEventListener('load', onLoad);
+                    generatedImage.removeEventListener('error', onError);
+                    resolve();
+                };
+                const onError = () => {
+                    generatedImage.removeEventListener('load', onLoad);
+                    generatedImage.removeEventListener('error', onError);
+                    reject(new Error('图片加载失败'));
+                };
                 
-                // Set a timeout in case it takes too long
-                setTimeout(() => reject(new Error('生成超时，请稍后重试')), 120000);
+                generatedImage.addEventListener('load', onLoad);
+                generatedImage.addEventListener('error', onError);
+                
+                // Timeout after 60 seconds
+                setTimeout(() => {
+                    generatedImage.removeEventListener('load', onLoad);
+                    generatedImage.removeEventListener('error', onError);
+                    reject(new Error('生成超时'));
+                }, 60000);
             });
 
             // Success - display the image
-            this.generatedImageUrl = imageUrl;
-            generatedImage.src = imageUrl;
             generatedImage.style.display = 'block';
             loadingOverlay.style.display = 'none';
             previewActions.style.display = 'flex';
@@ -176,15 +191,23 @@ class PortfolioGenerator {
         } catch (error) {
             console.error('Generation failed:', error);
             
-            // Show error state
+            // Show error state with retry button
             loadingOverlay.innerHTML = `
                 <div style="text-align: center; color: #ef4444;">
                     <p style="font-size: 48px; margin-bottom: 16px;">⚠️</p>
                     <p>生成失败</p>
                     <p style="font-size: 12px; color: #6b7280; margin-top: 8px;">${error.message}</p>
-                    <button onclick="location.reload()" style="margin-top: 16px; padding: 8px 16px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer;">刷新页面重试</button>
+                    <button id="retryBtn" style="margin-top: 16px; padding: 8px 16px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer;">重试</button>
                 </div>
             `;
+            
+            document.getElementById('retryBtn').addEventListener('click', () => {
+                loadingOverlay.innerHTML = `
+                    <div class="spinner"></div>
+                    <p>AI 正在创作中...</p>
+                `;
+                this.generateCover();
+            });
             
             generateBtn.disabled = false;
             generateBtn.innerHTML = '<span class="btn-icon">🔄</span> 重试';
