@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作品集封面生成器</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <h1>PortfolioGen</h1>
+            </div>
+            <p class="subtitle">一键生成专业作品集封面</p>
+        </header>
+
+        <main class="main-content">
+            <div class="editor-panel">
+                <div class="section">
+                    <h3>基本信息</h3>
+                    <div class="form-group">
+                        <label>姓名 / 标题</label>
+                        <input type="text" id="titleInput" placeholder="例如：张三的设计作品集" value="我的作品集">
+                    </div>
+                    <div class="form-group">
+                        <label>副标题</label>
+                        <input type="text" id="subtitleInput" placeholder="例如：2024年度作品精选" value="PORTFOLIO 2024">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>年份</label>
+                            <input type="text" id="yearInput" placeholder="2024" value="2024">
+                        </div>
+                        <div class="form-group">
+                            <label>职业/领域</label>
+                            <input type="text" id="fieldInput" placeholder="UI设计师" value="视觉设计师">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>选择风格</h3>
+                    <div class="style-grid" id="styleGrid">
+                        <div class="style-card active" data-style="cyberpunk">
+                            <div class="style-preview cyberpunk-preview"></div>
+                            <span>赛博朋克</span>
+                        </div>
+                        <div class="style-card" data-style="minimal">
+                            <div class="style-preview minimal-preview"></div>
+                            <span>极简主义</span>
+                        </div>
+                        <div class="style-card" data-style="gradient3d">
+                            <div class="style-preview gradient3d-preview"></div>
+                            <span>3D渐变</span>
+                        </div>
+                        <div class="style-card" data-style="japanese">
+                            <div class="style-preview japanese-preview"></div>
+                            <span>日式排版</span>
+                        </div>
+                        <div class="style-card" data-style="retro">
+                            <div class="style-preview retro-preview"></div>
+                            <span>复古风潮</span>
+                        </div>
+                        <div class="style-card" data-style="dark">
+                            <div class="style-preview dark-preview"></div>
+                            <span>暗黑高端</span>
+                        </div>
+                        <div class="style-card" data-style="cartoon">
+                            <div class="style-preview cartoon-preview"></div>
+                            <span>卡通插画</span>
+                        </div>
+                        <div class="style-card" data-style="geometric">
+                            <div class="style-preview geometric-preview"></div>
+                            <span>几何抽象</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>颜色主题</h3>
+                    <div class="color-presets">
+                        <div class="color-preset active" data-colors="neon" style="background: linear-gradient(135deg, #00f5ff, #ff00ff, #7700ff);"></div>
+                        <div class="color-preset" data-colors="warm" style="background: linear-gradient(135deg, #ff6b35, #f7931e, #ffd23f);"></div>
+                        <div class="color-preset" data-colors="cool" style="background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);"></div>
+                        <div class="color-preset" data-colors="nature" style="background: linear-gradient(135deg, #11998e, #38ef7d, #00d2ff);"></div>
+                        <div class="color-preset" data-colors="mono" style="background: linear-gradient(135deg, #232526, #414345, #232526);"></div>
+                        <div class="color-preset" data-colors="sunset" style="background: linear-gradient(135deg, #fa709a, #fee140, #ff6b6b);"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>图像比例</h3>
+                    <div class="ratio-options">
+                        <label class="ratio-option active">
+                            <input type="radio" name="ratio" value="16:9" checked>
+                            <span>16:9</span>
+                        </label>
+                        <label class="ratio-option">
+                            <input type="radio" name="ratio" value="4:3">
+                            <span>4:3</span>
+                        </label>
+                        <label class="ratio-option">
+                            <input type="radio" name="ratio" value="1:1">
+                            <span>1:1</span>
+                        </label>
+                        <label class="ratio-option">
+                            <input type="radio" name="ratio" value="3:4">
+                            <span>3:4</span>
+                        </label>
+                        <label class="ratio-option">
+                            <input type="radio" name="ratio" value="9:16">
+                            <span>9:16</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">
+                    <span class="btn-icon">✨</span>
+                    生成封面
+                </button>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-container" id="previewContainer">
+                    <div class="preview-placeholder">
+                        <div class="placeholder-icon">🎨</div>
+                        <p>点击"生成封面"按钮创建你的作品集封面</p>
+                    </div>
+                    <img id="generatedImage" class="generated-image" alt="生成的封面" style="display: none;">
+                    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>AI 正在创作中...</p>
+                    </div>
+                </div>
+                
+                <div class="preview-actions" id="previewActions" style="display: none;">
+                    <button class="action-btn secondary" id="regenerateBtn">
+                        <span>🔄</span> 重新生成
+                    </button>
+                    <button class="action-btn primary" id="downloadBtn">
+                        <span>⬇️</span> 下载封面
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by AI • 免费生成，无限制使用</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
