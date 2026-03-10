@@ -189,6 +189,12 @@ class PortfolioGenerator {
         const field = document.getElementById('fieldInput').value || '视觉设计师';
         const colors = this.getColorScheme();
 
+        // Get font settings
+        this.titleFont = document.getElementById('titleFontInput').value || 'Noto Sans SC';
+        this.titleSize = parseInt(document.getElementById('titleSizeInput').value) || 80;
+        this.subtitleFont = document.getElementById('subtitleFontInput').value || 'Inter';
+        this.subtitleSize = parseInt(document.getElementById('subtitleSizeInput').value) || 32;
+
         // Call the appropriate style renderer
         switch(this.currentStyle) {
             case 'cyberpunk':
@@ -274,20 +280,20 @@ class PortfolioGenerator {
         ctx.shadowColor = colors.primary;
         ctx.shadowBlur = 30;
         ctx.fillStyle = colors.primary;
-        ctx.font = 'bold 120px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize * 1.2}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(title, w / 2, h / 2 - 40);
         ctx.restore();
 
         // Subtitle
         ctx.fillStyle = colors.secondary;
-        ctx.font = '500 48px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize * 1.2}px "${this.subtitleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(subtitle, w / 2, h / 2 + 60);
 
         // Year and field
         ctx.fillStyle = colors.accent;
-        ctx.font = '400 36px "Inter", sans-serif';
+        ctx.font = `400 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} | ${field}`, w / 2, h / 2 + 130);
 
         // Decorative corners
@@ -373,18 +379,18 @@ class PortfolioGenerator {
         ctx.fillRect(w * 0.15, h / 2 - 100, w * 0.7, 200);
 
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 100px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(title, w / 2, h / 2 + 10);
 
         // Subtitle
         ctx.fillStyle = 'rgba(255,255,255,0.8)';
-        ctx.font = '400 40px "Inter", sans-serif';
+        ctx.font = `400 ${this.subtitleSize * 1.1}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(subtitle, w / 2, h / 2 + 80);
 
         // Year and field
         ctx.fillStyle = colors.accent;
-        ctx.font = '500 32px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} | ${field}`, w / 2, h / 2 + 140);
     }
 
@@ -405,25 +411,25 @@ class PortfolioGenerator {
         ctx.translate(w * 0.15, h / 2);
         ctx.rotate(-Math.PI / 2);
         ctx.fillStyle = '#1a1a1a';
-        ctx.font = 'bold 80px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize * 0.8}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText('作品集', 0, 0);
         ctx.restore();
 
         // Title
         ctx.fillStyle = '#1a1a1a';
-        ctx.font = 'bold 90px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'left';
         ctx.fillText(title, w * 0.25, h / 2 - 40);
 
         // Subtitle
         ctx.fillStyle = '#666';
-        ctx.font = '400 36px "Inter", sans-serif';
+        ctx.font = `400 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(subtitle, w * 0.25, h / 2 + 40);
 
         // Year and field
         ctx.fillStyle = '#d4380d';
-        ctx.font = '500 32px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} · ${field}`, w * 0.25, h / 2 + 100);
 
         // Thin accent lines
@@ -470,7 +476,7 @@ class PortfolioGenerator {
         // Title with outline
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 8;
-        ctx.font = 'bold 100px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.strokeText(title, w / 2, h / 2 - 50);
         ctx.fillStyle = '#1a0a2e';
@@ -478,12 +484,12 @@ class PortfolioGenerator {
 
         // Subtitle
         ctx.fillStyle = '#fff';
-        ctx.font = 'bold 48px "Inter", sans-serif';
+        ctx.font = `bold ${this.subtitleSize * 1.2}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(subtitle, w / 2, h / 2 + 40);
 
         // Year and field
         ctx.fillStyle = '#1a0a2e';
-        ctx.font = '500 36px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} | ${field}`, w / 2, h / 2 + 100);
     }
 
@@ -510,18 +516,18 @@ class PortfolioGenerator {
 
         // Title
         ctx.fillStyle = '#ffffff';
-        ctx.font = '300 100px "Noto Sans SC", sans-serif';
+        ctx.font = `300 ${this.titleSize}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(title, w / 2, h / 2 - 30);
 
         // Subtitle
         ctx.fillStyle = '#a0a0a0';
-        ctx.font = '400 40px "Inter", sans-serif';
+        ctx.font = `400 ${this.subtitleSize * 1.1}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(subtitle, w / 2, h / 2 + 50);
 
         // Year and field with gold accent
         ctx.fillStyle = '#c9b037';
-        ctx.font = '500 32px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} · ${field}`, w / 2, h / 2 + 110);
 
         // Decorative corner elements
@@ -564,18 +570,18 @@ class PortfolioGenerator {
 
         // Title
         ctx.fillStyle = '#2d3436';
-        ctx.font = 'bold 90px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(title, w / 2, h / 2 + 10);
 
         // Subtitle
         ctx.fillStyle = '#636e72';
-        ctx.font = '500 40px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize * 1.1}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(subtitle, w / 2, h / 2 + 80);
 
         // Year and field
         ctx.fillStyle = colors.primary;
-        ctx.font = 'bold 36px "Inter", sans-serif';
+        ctx.font = `bold ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} | ${field}`, w / 2, h / 2 + 140);
 
         // Decorative circles
@@ -628,18 +634,18 @@ class PortfolioGenerator {
 
         // Title
         ctx.fillStyle = '#2d3436';
-        ctx.font = 'bold 100px "Noto Sans SC", sans-serif';
+        ctx.font = `bold ${this.titleSize}px "${this.titleFont}", sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(title, w / 2, h / 2 - 20);
 
         // Subtitle
         ctx.fillStyle = '#636e72';
-        ctx.font = '400 40px "Inter", sans-serif';
+        ctx.font = `400 ${this.subtitleSize * 1.1}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(subtitle, w / 2, h / 2 + 60);
 
         // Year and field
         ctx.fillStyle = colors.primary;
-        ctx.font = '500 32px "Inter", sans-serif';
+        ctx.font = `500 ${this.subtitleSize}px "${this.subtitleFont}", sans-serif`;
         ctx.fillText(`${year} · ${field}`, w / 2, h / 2 + 120);
 
         // Accent line
